@@ -1,0 +1,89 @@
+@prefix :     <http://aispire.example.org/portfolio/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# ---- Classes ----
+
+:Project a rdfs:Class .
+:AIProject a rdfs:Class ;
+rdfs:subClassOf :Project .
+
+:CybersecurityProject a rdfs:Class ;
+rdfs:subClassOf :AIProject .
+
+:ComputerVisionProject a rdfs:Class ;
+rdfs:subClassOf :AIProject .
+
+:PredictiveAnalyticsProject a rdfs:Class ;
+rdfs:subClassOf :AIProject .
+
+:KnowledgeGraphProject a rdfs:Class ;
+rdfs:subClassOf :AIProject .
+
+:Technology a rdfs:Class .
+:Skill a rdfs:Class .
+
+# ---- Technologies ----
+
+:RAG a :Technology ;
+skos:prefLabel "Retrieval-Augmented Generation" ;
+skos:altLabel "RAG" .
+
+:LLM a :Technology ;
+rdfs:label "Large Language Model" .
+
+:SPARQL a :Technology ;
+skos:prefLabel "SPARQL Protocol and RDF Query Language" ;
+skos:altLabel "SPARQL" .
+
+:XGBoost a :Technology ;
+rdfs:label "XGBoost" .
+
+:EfficientNet a :Technology ;
+rdfs:label "EfficientNet" .
+
+:BiLSTM a :Technology ;
+rdfs:label "Bidirectional LSTM" .
+
+# ---- Skills ----
+
+:ThreatIntelligence a :Skill ;
+skos:prefLabel "Threat Intelligence" ;
+skos:altLabel "TI" .
+
+:VideoAnalysis a :Skill ;
+rdfs:label "Video Analysis" .
+
+:DataAnalytics a :Skill ;
+rdfs:label "Data Analytics" .
+
+:KnowledgeGraphs a :Skill ;
+skos:prefLabel "Knowledge Graphs" ;
+skos:altLabel "KG" .
+
+# ---- Projects ----
+
+:SOCCopilot a :AIProject, :CybersecurityProject ;
+rdfs:label "SOC Copilot" ;
+skos:prefLabel "SOCCopilot" ;
+skos:altLabel "SOC Copilot" ;
+:usesTechnology :RAG, :LLM ;
+:demonstratesSkill :ThreatIntelligence ;
+:githubUrl "https://github.com/mohmmad-almrayat/soc_copilot_RAG-LLM" .
+
+:SentinelAI a :AIProject, :ComputerVisionProject ;
+rdfs:label "SentinelAI" ;
+:usesTechnology :EfficientNet, :BiLSTM ;
+:demonstratesSkill :VideoAnalysis .
+
+:CarPricePrediction a :AIProject, :PredictiveAnalyticsProject ;
+rdfs:label "Car Price Prediction" ;
+:usesTechnology :XGBoost ;
+:demonstratesSkill :DataAnalytics ;
+:githubUrl "https://github.com/OsaidZiad04/car-price-predictor" .
+
+:SPARQLDispatcher a :AIProject, :KnowledgeGraphProject ;
+rdfs:label "SPARQL CLI Dispatcher" ;
+:usesTechnology :SPARQL ;
+:demonstratesSkill :KnowledgeGraphs .
